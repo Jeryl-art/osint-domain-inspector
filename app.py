@@ -175,11 +175,9 @@ user_ke995,2026-12-10 10:01:15,Amazing service! Best investment platform in Nair
             df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
             df = df.dropna(subset=["timestamp"]).sort_values("timestamp")
 
-            # Check 1: Burst Posting (posts within 15 seconds of each other)
             df["seconds_since_prev"] = df["timestamp"].diff().dt.total_seconds()
             burst_posts = df[df["seconds_since_prev"] <= 15]
 
-            # Check 2: Copy-Paste Text Similarity
             texts = df["text"].astype(str).tolist()
             copy_paste_count = 0
             for i in range(len(texts)):
@@ -189,7 +187,6 @@ user_ke995,2026-12-10 10:01:15,Amazing service! Best investment platform in Nair
                         copy_paste_count += 1
                         break
 
-            # Check 3: Freshly Created Accounts (if column exists)
             new_accounts = 0
             if "account_created" in df.columns:
                 df["account_created"] = pd.to_datetime(df["account_created"], errors="coerce")
@@ -210,3 +207,4 @@ user_ke995,2026-12-10 10:01:15,Amazing service! Best investment platform in Nair
             timeline = df.set_index("timestamp").resample("1min").size()
             st.bar_chart(timeline)
         else:
+            st.warning("Your CSV must include at least these three columns: username, timestamp, text.")
