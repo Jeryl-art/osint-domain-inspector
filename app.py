@@ -41,7 +41,8 @@ def get_ssl_info(domain):
 def get_ip_and_geo(domain):
     try:
         ip = socket.gethostbyname(domain)
-        geo_res = requests.get(f"https://ipwho.is{ip}", timeout=5).json()
+        api_url = "/".join(["https:/", "ipwho.is", ip])
+        geo_res = requests.get(api_url, timeout=5).json()
         conn = geo_res.get("connection", {})
         return {
             "IP Address": ip,
